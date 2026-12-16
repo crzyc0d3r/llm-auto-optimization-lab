@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="581" height="510" viewBox="0 0 581 510" role="img" aria-labelledby="title description">
+  <title id="title">Automated prompt and code optimization · Architecture and data flow</title>
+  <desc id="description">LLM proposes a change → Evaluator scores it. Evaluator scores it → Better?. Better? → History / leaderboard / Pareto set / commit log (keep). Better? → discard or revert (drop). History / leaderboard / Pareto set / commit log → LLM proposes a change.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+    <g id="i-stop" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m17 17 14 14m0-14L17 31"/></g>
+  </defs>
+  <rect x="1" y="1" width="579" height="508" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M285.23,68.29 C277.58,79.22 268.95,91.56 260.81,103.21" class="edge-bg"/><path d="M285.23,68.29 C277.58,79.22 268.95,91.56 260.81,103.21" class="edge"/><polygon class="arrow" points="263.99,104.95 255.14,111.32 258.09,100.82"/></g>
+    <g class="gray"><path d="M229.5,183.28 C229.5,193.42 229.5,204.77 229.5,215.65" class="edge-bg"/><path d="M229.5,183.28 C229.5,193.42 229.5,204.77 229.5,215.65" class="edge"/><polygon class="arrow" points="233.11,215.31 229.5,225.61 225.9,215.31"/></g>
+    <g class="gray"><path d="M250.4,298.47 C263.21,317.46 280.71,340.96 299.5,358.99 304.54,363.82 310.01,368.54 315.68,373.06" class="edge-bg"/><path d="M250.4,298.47 C263.21,317.46 280.71,340.96 299.5,358.99 304.54,363.82 310.01,368.54 315.68,373.06" class="edge"/><polygon class="arrow" points="317.61,370.01 323.61,379.12 313.24,375.74"/></g>
+    <g class="gray"><path d="M187.27,298.35 C179.57,305.4 171.95,313.1 165.5,320.99 152.49,336.9 140.73,356.23 131.4,373.5" class="edge-bg"/><path d="M187.27,298.35 C179.57,305.4 171.95,313.1 165.5,320.99 152.49,336.9 140.73,356.23 131.4,373.5" class="edge"/><polygon class="arrow" points="134.69,374.98 126.72,382.44 128.3,371.64"/></g>
+    <g class="gray"><path d="M389.87,381.77 C392.35,323.24 392.24,206.9 360.5,114.99 356.34,102.93 349.97,90.89 343.11,79.94" class="edge-bg"/><path d="M389.87,381.77 C392.35,323.24 392.24,206.9 360.5,114.99 356.34,102.93 349.97,90.89 343.11,79.94" class="edge"/><polygon class="arrow" points="340.12,81.96 337.42,71.39 346.12,77.97"/></g>
+    <g class="violet"><rect class="node" x="168" y="-0.01" width="281" height="68" rx="14"/><circle class="well" cx="199" cy="33.99" r="20"/><use xlink:href="#i-chip" transform="translate(185.8,20.79) scale(.55)"/><text x="329.5" y="39.99" class="main">LLM proposes a change</text></g>
+    <g class="violet"><rect class="node" x="112.5" y="114.99" width="234" height="68" rx="14"/><circle class="well" cx="143.5" cy="148.99" r="20"/><use xlink:href="#i-scale" transform="translate(130.3,135.79) scale(.55)"/><text x="250.5" y="154.99" class="main">Evaluator scores it</text></g>
+    <g class="amber"><rect class="node" x="156.5" y="229.99" width="146" height="68" rx="14"/><circle class="well" cx="187.5" cy="263.99" r="20"/><use xlink:href="#i-split" transform="translate(174.3,250.79) scale(.55)"/><text x="250.5" y="269.99" class="main">Better?</text></g>
+    <g class="green"><rect class="node" x="246.5" y="381.99" width="282" height="76" rx="14"/><circle class="well" cx="277.5" cy="419.99" r="20"/><use xlink:href="#i-db" transform="translate(264.3,406.79) scale(.55)"/><text x="408.5" y="414.49" class="main">History / leaderboard /</text><text x="408.5" y="437.49" class="sub">Pareto set / commit log</text></g>
+    <g class="red"><rect class="node" x="0" y="385.99" width="219" height="68" rx="14"/><circle class="well" cx="31" cy="419.99" r="20"/><use xlink:href="#i-stop" transform="translate(17.8,406.79) scale(.55)"/><text x="130.5" y="425.99" class="main">discard or revert</text></g>
+    <g class="gray"><rect class="pill" x="303.5" y="324.99" width="60" height="30" rx="10"/><text x="333.5" y="345.59" class="badge">keep</text></g>
+    <g class="gray"><rect class="pill" x="169.5" y="324.99" width="59" height="30" rx="10"/><text x="199" y="345.59" class="badge">drop</text></g>
+  </g>
+</svg>
