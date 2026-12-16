@@ -1,18 +1,8 @@
-# llm-auto-optimization-lab
+# Automated prompt and code optimization
 
-Tuning an AI system no longer means training it. A family of methods now
-improves a system by editing its *text* — the prompt, the code, sometimes the
-training loop itself — and all of it runs automatically. They share one
-skeleton:
+Compare automated methods for improving prompts, programs and training loops by editing text and evaluating the result. The methods share a common cycle.
 
-```mermaid
-flowchart LR
-    P[LLM proposes a change] --> E[Evaluator scores it]
-    E --> S{Better?}
-    S -- keep --> DB[(History / leaderboard /<br/>Pareto set / commit log)]
-    S -- drop --> X[discard or revert]
-    DB --> P
-```
+![Automated prompt and code optimization · Architecture and data flow](docs/architecture.svg)
 
 What separates the methods is **what they edit** and **what feedback they get
 to read**. This lab implements a runnable toy version of six of them, side by
@@ -43,14 +33,14 @@ wiring in a real model (or the real
 
 | File | Responsibility |
 | --- | --- |
-| `core.py` | The shared substrate: word-count toy task + dataset, `SimulatedStudent` (scores prompts, emits execution traces, counts eval budget), `MockProposer` (writes/mutates/critiques instructions), leaderboard rendering. |
-| `methods/opro.py` | Meta-prompt + leaderboard loop; each round asks the proposer for a stronger instruction given scored history. |
-| `methods/miprov2.py` | Bootstraps demos from already-successful runs, generates candidate instructions up front, then runs a TPE-lite joint search over (instruction, demo-set) pairs. |
-| `methods/textgrad.py` | Two-node text pipeline with `forward()` / `backward()` / `step()`; criticism is routed to the node that owns each failing feature. |
-| `methods/gepa.py` | Per-example score vectors, trace-reading targeted mutations, Pareto-front survival. |
-| `methods/alphaevolve.py` | Evolutionary search over arithmetic expression trees (structural evaluation, no `eval`) against a hidden target function. |
-| `methods/autoresearch.py` | Commit-or-revert harness over a simulated training config, including a latent attention bug the loop can discover and fix. |
-| `run_all.py` | Runs all six with a shared budget counter and prints the comparison tables. |
+| [`core.py`](core.py) | The shared substrate: word-count toy task + dataset, `SimulatedStudent` (scores prompts, emits execution traces, counts eval budget), `MockProposer` (writes/mutates/critiques instructions), leaderboard rendering. |
+| [`methods/opro.py`](methods/opro.py) | Meta-prompt + leaderboard loop; each round asks the proposer for a stronger instruction given scored history. |
+| [`methods/miprov2.py`](methods/miprov2.py) | Bootstraps demos from already-successful runs, generates candidate instructions up front, then runs a TPE-lite joint search over (instruction, demo-set) pairs. |
+| [`methods/textgrad.py`](methods/textgrad.py) | Two-node text pipeline with `forward()` / `backward()` / `step()`; criticism is routed to the node that owns each failing feature. |
+| [`methods/gepa.py`](methods/gepa.py) | Per-example score vectors, trace-reading targeted mutations, Pareto-front survival. |
+| [`methods/alphaevolve.py`](methods/alphaevolve.py) | Evolutionary search over arithmetic expression trees (structural evaluation, no `eval`) against a hidden target function. |
+| [`methods/autoresearch.py`](methods/autoresearch.py) | Commit-or-revert harness over a simulated training config, including a latent attention bug the loop can discover and fix. |
+| [`run_all.py`](run_all.py) | Runs all six with a shared budget counter and prints the comparison tables. |
 
 ## Run it
 
