@@ -51,7 +51,7 @@ python run_all.py          # no dependencies, finishes in ~1 second
 You get: baseline vs. optimized test accuracy for the four prompt methods
 (with evals spent — note how trace-reading GEPA needs fewer than
 search-heavy MIPROv2), the program AlphaEvolve-style search discovers
-(target: `2x^2 + 3x + 1`), and the AutoResearch-style commit journal — a
+(target: $`2x^2+3x+1`$), and the AutoResearch-style commit journal — a
 readable log of exactly which edits survived, typically ending with the
 attention-bug fix worth 0.35 loss.
 
